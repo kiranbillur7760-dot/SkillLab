@@ -14,6 +14,7 @@ from agents.planner import run_planner
 from agents.researcher import run_researcher
 from agents.reviewer import run_reviewer
 from database.db import init_db, list_projects
+from orchestrator.workflow import build_draft_plan
 from seed_data import seed_sample_projects
 
 
@@ -21,15 +22,6 @@ def _print_json(label: str, data: dict[str, Any]) -> None:
     """Pretty-print an agent's structured JSON response."""
     print(f"\n--- {label} ---")
     print(json.dumps(data, indent=2, ensure_ascii=False))
-
-
-def _build_draft_plan(plan: dict[str, Any], research: dict[str, Any]) -> dict[str, Any]:
-    """Combine Planner tasks and Researcher findings into a draft plan for the Reviewer."""
-    return {
-        "summary": plan["summary"],
-        "tasks": plan["tasks"],
-        "research": research,
-    }
 
 
 def main() -> None:
@@ -63,7 +55,7 @@ def main() -> None:
         research_1 = run_researcher(project, research_tasks_1)
         _print_json("Pass 1 - Researcher Output", research_1)
 
-        draft_1 = _build_draft_plan(plan_1, research_1)
+        draft_1 = build_draft_plan(plan_1, research_1)
         review_1 = run_reviewer(project, draft_1)
         _print_json("Pass 1 - Reviewer Output", review_1)
 
@@ -81,7 +73,7 @@ def main() -> None:
             research_2 = run_researcher(project, research_tasks_2)
             _print_json("Pass 2 (Revision) - Researcher Output", research_2)
 
-            draft_2 = _build_draft_plan(plan_2, research_2)
+            draft_2 = build_draft_plan(plan_2, research_2)
             review_2 = run_reviewer(project, draft_2)
             _print_json("Pass 2 (Revision) - Reviewer Output", review_2)
 

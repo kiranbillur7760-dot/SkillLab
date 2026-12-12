@@ -503,3 +503,26 @@ def get_result(
         return dict(row) if row else None
     finally:
         conn.close()
+
+
+def clear_project_run_data(
+    project_id: int, db_path: str | Path = DEFAULT_DB_PATH
+) -> None:
+    """Delete previous tasks, messages, and results for one project before re-running."""
+    conn = get_connection(db_path)
+    try:
+        with conn:
+            conn.execute(
+                "DELETE FROM agent_tasks WHERE project_id = ?;",
+                (project_id,),
+            )
+            conn.execute(
+                "DELETE FROM agent_messages WHERE project_id = ?;",
+                (project_id,),
+            )
+            conn.execute(
+                "DELETE FROM project_results WHERE project_id = ?;",
+                (project_id,),
+            )
+    finally:
+        conn.close()

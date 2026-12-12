@@ -17,6 +17,7 @@ from database.db import (
     VALID_TASK_STATUSES,
     add_message,
     add_task,
+    clear_project_run_data,
     create_project,
     find_duplicate_project,
     get_messages,
@@ -60,4 +61,5 @@ __all__ = [
     "get_messages",
     "save_result",
     "get_result",
+    "clear_project_run_data",
 ]
