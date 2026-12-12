@@ -1,0 +1,30 @@
+[
+  {
+    "doc_id": "KB-HACK-01",
+    "title": "Rapid Prototype Scoping for Campus Hackathons",
+    "tags": [
+      "hackathon",
+      "prototype",
+      "mvp",
+      "attendance",
+      "ai",
+      "wireframe"
+    ],
+    "content": "Focus on one core end-to-end user flow that can be demonstrated live within 24 hours. For AI or camera-based attendance prototypes, use a small pre-tested sample dataset or local webcam check-in screen instead of attempting full-campus database synchronization during the event. Freeze feature additions at least 4 hours before submission so you have time to test edge cases and record a short fallback screen capture.",
+    "source": "SAMPLE: Fictional Campus Innovation Cell Handbook, Chapter 2 (Hackathon Playbook)"
+  },
+  {
+    "doc_id": "KB-HACK-02",
+    "title": "3-Minute Hackathon Pitch Structure",
+    "tags": [
+      "pitch",
+      "judging",
+      "slides",
+      "hackathon",
+      "prototype",
+      "storytelling"
+    ],
+    "content": "Structure a 3-minute judging pitch into four tight blocks: 30 seconds for the campus problem and target users, 45 seconds for the technical approach and architecture, 75 seconds for a live or recorded prototype walkthrough, and 30 seconds for measurable impact and next steps. Keep slides visual with at most 3 short bullets per slide so judges listen rather than read.",
+    "source": "SAMPLE: Fictional CSE Department Hackathon Prep Guide, Section 4.1"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "doc_id": "KB-SEM-01",
+    "title": "Structuring a 15-Minute Technical Seminar Deck",
+    "tags": [
+      "seminar",
+      "presentation",
+      "slides",
+      "abstract",
+      "literature",
+      "speaker"
+    ],
+    "content": "Divide a 15-minute technical seminar into 10 to 12 clean slides: title and motivation (2 minutes), background concepts (3 minutes), core mechanism or algorithm walkthrough (5 minutes), comparison or case study (3 minutes), and conclusion plus Q&A prompts (2 minutes). Use diagrams to explain data flow instead of pasting long paragraphs from research papers.",
+    "source": "SAMPLE: Fictional CSE Seminar Committee Style Sheet, Unit 1"
+  },
+  {
+    "doc_id": "KB-SEM-02",
+    "title": "Handling Technical Seminar Q&A Sessions",
+    "tags": [
+      "seminar",
+      "questions",
+      "handout",
+      "rehearsal",
+      "citations"
+    ],
+    "content": "Prepare a one-page speaker cheat sheet listing key definitions, formula assumptions, and limitations of the chosen paper or topic. During rehearsal, practice answering three expected faculty questions: why this method outperforms baselines, what its main bottleneck is, and where it applies in real engineering workflows.",
+    "source": "SAMPLE: Fictional College Academic Speaking Manual, Appendix B"
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "doc_id": "KB-DEMO-01",
+    "title": "Live Hardware and IoT Project Demonstration Checklist",
+    "tags": [
+      "iot",
+      "sensor",
+      "water",
+      "quality",
+      "monitor",
+      "hardware",
+      "demo"
+    ],
+    "content": "When demonstrating IoT sensor projects such as water quality monitors (pH, turbidity, TDS, or temperature), calibrate probes one day ahead and bring labeled sample jars (clean tap water vs. cloudy test solution) to show real-time value changes clearly. Carry spare jumper wires, a dedicated mobile hotspot or offline local dashboard, and a pre-recorded 60-second backup video in case lab Wi-Fi or sensor power drops during evaluation.",
+    "source": "SAMPLE: Fictional Engineering Expo Hardware Demo Guide, Section 3.2"
+  },
+  {
+    "doc_id": "KB-DEMO-02",
+    "title": "Architecture Diagrams and Evaluator Walkthroughs",
+    "tags": [
+      "demo",
+      "architecture",
+      "diagram",
+      "backup",
+      "evaluation",
+      "telemetry"
+    ],
+    "content": "Display a printed or on-screen block diagram showing sensor input, microcontroller processing, local database or dashboard output, and alert thresholds. Evaluators commonly inspect fault handling, so explicitly point out how the monitor behaves when a sensor disconnects or produces out-of-range readings.",
+    "source": "SAMPLE: Fictional Final-Year Project Evaluation Rubric Notes, Section 5"
+  }
+]
