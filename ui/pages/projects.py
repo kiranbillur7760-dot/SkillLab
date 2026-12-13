@@ -65,6 +65,7 @@ def _render_create_form() -> None:
                 cleaned["expected_outcome"],
             )
             st.session_state["selected_project_id"] = new_id
+            st.session_state["projects_detail_select"] = new_id
             st.toast(f"Project #{new_id} created successfully.")
             st.success(f"Project created successfully! Project ID: #{new_id}")
         except Exception as exc:
@@ -141,14 +142,19 @@ def render() -> None:
         options = {p["project_id"]: format_project_option(p) for p in projects}
 
         current_id = st.session_state.get("selected_project_id")
-        default_idx = detail_ids.index(current_id) if current_id in detail_ids else 0
+        if current_id not in detail_ids:
+            current_id = detail_ids[0]
+        st.session_state["projects_detail_select"] = current_id
+
+        def _sync_detail_select() -> None:
+            st.session_state["selected_project_id"] = st.session_state["projects_detail_select"]
 
         chosen_id = st.selectbox(
             "Open Project Details",
             options=detail_ids,
-            index=default_idx,
             format_func=lambda pid: options[pid],
             key="projects_detail_select",
+            on_change=_sync_detail_select,
         )
         st.session_state["selected_project_id"] = chosen_id
 
@@ -218,5 +224,5 @@ def render() -> None:
                 st.info("No final result stored yet. Run the workflow first.")
             else:
                 st.caption(f"Saved at: {result['created_at']}")
-                st.text(result["final_plan"])
+                st.code(result["final_plan"], language=None, wrap_lines=True)
                 st.info(f"Reviewer Feedback: {result['reviewer_feedback']}")

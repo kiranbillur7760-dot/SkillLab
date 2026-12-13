@@ -71,7 +71,7 @@ def render() -> None:
                 st.info("No final plan saved in project_results yet.")
             else:
                 st.caption(f"Saved at: {result['created_at']}")
-                st.text(result["final_plan"])
+                st.code(result["final_plan"], language=None, wrap_lines=True)
                 st.markdown("**Stored Reviewer Summary**")
                 if project["status"] == "completed":
                     st.success(result["reviewer_feedback"])

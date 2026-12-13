@@ -70,7 +70,7 @@ def render() -> None:
         max_steps_choice = opt_col2.number_input(
             "Max Steps for This Run",
             min_value=1,
-            max_value=20,
+            max_value=max(20, default_max_steps),
             value=default_max_steps,
             step=1,
             help="Defaults to MAX_STEPS from environment variables (6). Set to 4 to test the step-limit stop.",
@@ -178,4 +178,4 @@ def render() -> None:
                 st.info("No final project result stored yet.")
             else:
                 st.markdown("**Final Project Result**")
-                st.text(result["final_plan"])
+                st.code(result["final_plan"], language=None, wrap_lines=True)

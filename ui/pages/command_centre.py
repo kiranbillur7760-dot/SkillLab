@@ -120,7 +120,8 @@ def render() -> None:
     with right_col:
         with st.container(border=True):
             selected_id = st.session_state.get("selected_project_id")
-            if selected_id is None and projects:
+            valid_ids = {p["project_id"] for p in projects}
+            if projects and selected_id not in valid_ids:
                 selected_id = projects[0]["project_id"]
                 st.session_state["selected_project_id"] = selected_id
 

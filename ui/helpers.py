@@ -160,15 +160,19 @@ def select_active_project(
         current_id = project_ids[0]
         st.session_state["selected_project_id"] = current_id
 
+    # Keep each page's widget key synced with the shared selected_project_id.
+    st.session_state[key] = current_id
     options = {p["project_id"]: format_project_option(p) for p in projects}
-    default_index = project_ids.index(current_id)
+
+    def _sync_selected_project() -> None:
+        st.session_state["selected_project_id"] = st.session_state[key]
 
     chosen_id = st.selectbox(
         label,
         options=project_ids,
-        index=default_index,
         format_func=lambda pid: options[pid],
         key=key,
+        on_change=_sync_selected_project,
     )
     st.session_state["selected_project_id"] = chosen_id
     return get_project(chosen_id)

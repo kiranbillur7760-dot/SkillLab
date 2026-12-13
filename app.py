@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import html
+
 import streamlit as st
 
 from agents.llm_client import get_max_steps, get_mode
@@ -83,7 +85,7 @@ def main() -> None:
     )
     st.markdown(
         f'<div class="saas-topbar">'
-        f'<div class="saas-breadcrumb">Campus Companion &nbsp;/&nbsp; <strong>{active_page}</strong></div>'
+        f'<div class="saas-breadcrumb">Campus Companion &nbsp;/&nbsp; <strong>{html.escape(active_page)}</strong></div>'
         f"<div>{mode_badge}</div>"
         f"</div>",
         unsafe_allow_html=True,
